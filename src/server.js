@@ -11,4 +11,4 @@ const { sequelize } = require('./models');
         console.error('DB hiba', error.message);
         process.exit(1);
     }
-})();
+})();   

@@ -13,13 +13,22 @@ module.exports = {
         const user = await userService.create({ name, email, password, role: 'user' });
         return { user, token: signToken(user) };
     },
+    async registerAdmin({ name, email, password }) {
+        const user = await userService.create({
+            name,
+            email,
+            password,
+            role: 'admin'
+        });
+        return { user, token: signToken(user) };
+    },
     async login({ email, password }) {
         if (!email || !password) throw new AppError('E-mail és jelszó kötelező!', 400);
         const user = await userRepository.findEmailWithPassword(email);
         if (!user || !await bcrypt.compare(password, user.password)) {
             throw new AppError('Hibás e-mail és jelszó!', 400);
         };
-        const { password: _, ...safeUser } = user.toJSON;
+        const { password: _, ...safeUser } = user.toJSON();
         return { user: safeUser, token: signToken(user) };
     },
     verifyToken(token) {
