@@ -5,3 +5,6 @@
 5. réteg: service réteg: utils -> AppError, service-repo függvényhívások
 6. réteg: controller réteg: service hívások definiálása, json response
 7. réteg: routes, app.js, service.js
+8. réteg: MW
+9. réteg: authorization, authorize mw, auth.sercivem, auth.controller, +routes (auth, user)
+10. réteg: TESZT - postman
